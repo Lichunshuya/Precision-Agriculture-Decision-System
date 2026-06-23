@@ -1,0 +1,22 @@
+import { User } from "@/types";
+
+const TOKEN_KEY = "token";
+const USER_KEY = "user";
+
+export const storage = {
+  setToken: (token: string) => localStorage.setItem(TOKEN_KEY, token),
+  getToken: () => localStorage.getItem(TOKEN_KEY),
+  removeToken: () => localStorage.removeItem(TOKEN_KEY),
+
+  setUser: (user: User) => localStorage.setItem(USER_KEY, JSON.stringify(user)),
+  getUser: (): User | null => {
+    const str = localStorage.getItem(USER_KEY);
+    return str ? JSON.parse(str) : null;
+  },
+  removeUser: () => localStorage.removeItem(USER_KEY),
+
+  clear: () => {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
+  },
+};

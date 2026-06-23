@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    hikari:
+      jdbc-url: jdbc:mysql://localhost:3306/agri_decision_system?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+      username: root
+      password: root
+      driver-class-name: com.mysql.cj.jdbc.Driver
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+jwt:
+  secret: YourVeryLongSecretKeyForJWTGenerationAtLeast256BitsPleaseChangeInProduction
+  expiration: 86400000
+
+knife4j:
+  enable: true
+  setting:
+    language: zh-CN
+    enable-footer: false
+
+logging:
+  level:
+    com.example.agriculturalsystem: debug
+    org.springframework.security: DEBUG
+
+model:
+  onnx-path: classpath:models/cbam_eurosat.onnx
+  # onnx-path: classpath:models/eurosat_resnet18.onnx
+
+gee:
+  service-account-key-path: gee/precision-agri-gee-a711cea9e4ee.json
+  python-path: D:\\Anaconda\\python.exe
+  script-path: src/main/resources/gee/fetch_ndvi.py
+  key-path: src/main/resources/gee/precision-agri-gee-a711cea9e4ee.json

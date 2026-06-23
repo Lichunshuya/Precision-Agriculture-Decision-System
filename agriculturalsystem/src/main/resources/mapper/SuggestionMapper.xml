@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.agriculturalsystem.mapper.SuggestionMapper">
+
+    <select id="selectUserSuggestions" resultType="com.example.agriculturalsystem.dto.SuggestionDTO">
+        SELECT s.id, s.field_id, f.field_name, s.suggestion_date, s.suggestion_type,
+        s.content, s.quantity, s.unit, s.reason, s.status
+        FROM suggestion s
+        JOIN field f ON s.field_id = f.id
+        WHERE f.user_id = #{userId}
+        <if test="status != null">
+            AND s.status = #{status}
+        </if>
+        ORDER BY s.suggestion_date DESC
+    </select>
+</mapper>

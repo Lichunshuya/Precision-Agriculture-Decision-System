@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.agriculturalsystem.mapper.FieldMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="com.example.agriculturalsystem.entity.Field">
+        <id column="id" property="id"/>
+        <result column="field_code" property="fieldCode"/>
+        <result column="field_name" property="fieldName"/>
+        <result column="user_id" property="userId"/>
+        <result column="crop_type_id" property="cropTypeId"/>
+        <result column="area" property="area"/>
+        <result column="boundary" property="boundary" jdbcType="VARCHAR" javaType="string"/>
+        <result column="soil_type" property="soilType"/>
+        <result column="planting_date" property="plantingDate"/>
+        <result column="expected_harvest_date" property="expectedHarvestDate"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="user_name" property="userName"/>
+    </resultMap>
+
+    <!-- 自定义插入：将 GeoJSON 字符串转换为 GEOMETRY 类型 -->
+    <insert id="insertField" parameterType="com.example.agriculturalsystem.entity.Field" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO field (field_code, field_name, user_id, crop_type_id, area, boundary, soil_type, planting_date, expected_harvest_date, status)
+        VALUES (#{fieldCode}, #{fieldName}, #{userId}, #{cropTypeId}, #{area},
+                ST_GeomFromGeoJSON(#{boundary, jdbcType=VARCHAR}, 2, 4326),
+                #{soilType}, #{plantingDate}, #{expectedHarvestDate}, #{status})
+    </insert>
+
+    <!-- 自定义更新：将 GeoJSON 字符串转换为 GEOMETRY 类型 -->
+    <update id="updateFieldWithGeo" parameterType="com.example.agriculturalsystem.entity.Field">
+        UPDATE field
+        SET field_code = #{fieldCode},
+            field_name = #{fieldName},
+            user_id = #{userId},
+            crop_type_id = #{cropTypeId},
+            area = #{area},
+            boundary = ST_GeomFromGeoJSON(#{boundary, jdbcType=VARCHAR}, 2, 4326),
+            soil_type = #{soilType},
+            planting_date = #{plantingDate},
+            expected_harvest_date = #{expectedHarvestDate},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 按矩形范围查询相交的地块 -->
+    <select id="findIntersecting" resultMap="BaseResultMap">
+        SELECT id, field_code, field_name, user_id, crop_type_id, area,
+               ST_AsGeoJSON(boundary) AS boundary,
+               soil_type, planting_date, expected_harvest_date, status, create_time, update_time
+        FROM field
+        WHERE ST_Intersects(boundary, ST_GeomFromText(CONCAT('POLYGON((',
+                                                             #{minLon}, ' ', #{minLat}, ', ',
+                                                             #{maxLon}, ' ', #{minLat}, ', ',
+                                                             #{maxLon}, ' ', #{maxLat}, ', ',
+                                                             #{minLon}, ' ', #{maxLat}, ', ',
+                                                             #{minLon}, ' ', #{minLat}, '))'), 4326))
+    </select>
+
+    <!-- 按点查询包含该点的地块 -->
+    <select id="findByPoint" resultMap="BaseResultMap">
+        SELECT id, field_code, field_name, user_id, crop_type_id, area,
+               ST_AsGeoJSON(boundary) AS boundary,
+               soil_type, planting_date, expected_harvest_date, status, create_time, update_time
+        FROM field
+        WHERE ST_Contains(boundary, ST_GeomFromText(CONCAT('POINT(', #{lat}, ' ', #{lon}, ')'), 4326))
+    </select>
+
+    <!-- 分页查询地块（带 GeoJSON 转换），支持按用户过滤 -->
+    <select id="selectPageWithGeo" resultMap="BaseResultMap">
+        SELECT id, field_code, field_name, user_id, crop_type_id, area,
+        ST_AsGeoJSON(boundary) AS boundary,
+        soil_type, planting_date, expected_harvest_date, status, create_time, update_time
+        FROM field
+        <where>
+            <if test="userId != null">
+                user_id = #{userId}
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+
+    <!-- 管理员查询所有地块（带用户名） -->
+    <select id="selectPageWithUser" resultMap="BaseResultMap">
+        SELECT f.id, f.field_code, f.field_name, f.user_id, f.crop_type_id, f.area,
+               ST_AsGeoJSON(f.boundary) AS boundary,
+               f.soil_type, f.planting_date, f.expected_harvest_date, f.status,
+               f.create_time, f.update_time,
+               u.real_name AS user_name
+        FROM field f
+                 LEFT JOIN sys_user u ON f.user_id = u.id
+        ORDER BY f.id DESC
+    </select>
+
+    <!-- 查询所有地块（带GeoJSON） -->
+    <select id="selectAllWithGeo" resultMap="BaseResultMap">
+        SELECT id, field_code, field_name, user_id, crop_type_id, area,
+               ST_AsGeoJSON(boundary) AS boundary,
+               soil_type, planting_date, expected_harvest_date, status, create_time, update_time
+        FROM field
+        ORDER BY id
+    </select>
+
+    <!-- 根据 ID 查询单个地块（带 GeoJSON 转换） -->
+    <select id="selectByIdWithGeo" resultMap="BaseResultMap">
+        SELECT id, field_code, field_name, user_id, crop_type_id, area,
+               ST_AsGeoJSON(boundary) AS boundary,
+               soil_type, planting_date, expected_harvest_date, status, create_time, update_time
+        FROM field
+        WHERE id = #{id}
+    </select>
+
+
+</mapper>

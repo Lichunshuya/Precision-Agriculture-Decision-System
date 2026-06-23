@@ -1,0 +1,15 @@
+export const theme = {
+  primaryColor: "#2E7D32",
+  secondaryColor: "#4E96FF",
+  accentColor: "#FF6B35",
+  backgroundColor: "#F8F9FA",
+  cardBackgroundColor: "#FFFFFF",
+  borderColor: "#E5E6EB",
+  textColor: "#4E5969",
+  textPrimary: "#1D2129",
+  textSecondary: "#4E5969",
+  textAuxiliary: "#86909C",
+  headerHeight: 64,
+  siderWidth: 220,
+  collapsedSiderWidth: 80,
+};

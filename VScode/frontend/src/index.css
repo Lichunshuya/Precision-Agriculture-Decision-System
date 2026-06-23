@@ -1,0 +1,532 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #F8F9FA;
+  color: #4E5969;
+}
+
+#root {
+  height: 100vh;
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Fix for Leaflet tiles not loading properly */
+.leaflet-container .leaflet-tile-pane img {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 767px) {
+  .ant-layout-content {
+    margin: 12px !important;
+    padding: 0;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .agricultural-card .ant-card-body {
+    padding: 12px;
+  }
+
+  .agricultural-card .ant-card-head {
+    padding: 12px 16px;
+    min-height: auto;
+  }
+
+  .agricultural-card .ant-card-head-title {
+    font-size: 14px;
+  }
+}
+
+/* Light Menu Styles */
+.light-menu .ant-menu-item {
+  color: #4E5969 !important;
+  border-radius: 8px !important;
+  margin: 4px 8px !important;
+  transition: all 0.3s ease !important;
+  font-weight: 500;
+}
+
+.light-menu .ant-menu-item:hover {
+  background: rgba(46, 125, 50, 0.08) !important;
+  color: #2E7D32 !important;
+}
+
+.light-menu .ant-menu-item-selected {
+  background: rgba(46, 125, 50, 0.12) !important;
+  color: #2E7D32 !important;
+  font-weight: 600;
+}
+
+.light-menu .ant-menu-item-selected::after {
+  border-right: 0 !important;
+}
+
+/* Card Styles */
+.agricultural-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E6EB !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04) !important;
+  transition: all 0.3s ease !important;
+}
+
+.agricultural-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+  transform: translateY(-2px);
+}
+
+.agricultural-card .ant-card-head {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E5E6EB !important;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+.agricultural-card .ant-card-head-title {
+  color: #1D2129 !important;
+  font-weight: 600 !important;
+  font-size: 16px;
+}
+
+.agricultural-card .ant-card-body {
+  padding: 20px;
+}
+
+/* Primary Button - Green */
+.btn-primary {
+  background: #2E7D32 !important;
+  border: none !important;
+  border-radius: 6px !important;
+  color: #FFFFFF !important;
+  font-weight: 500;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 2px 8px rgba(46, 125, 50, 0.3) !important;
+}
+
+.btn-primary:hover {
+  background: #1B5E20 !important;
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.4) !important;
+  transform: translateY(-1px);
+}
+
+/* Secondary Button - Blue */
+.btn-secondary {
+  background: #F5F9FF !important;
+  border: 1px solid #4E96FF !important;
+  color: #4E96FF !important;
+  border-radius: 6px !important;
+  font-weight: 500;
+  transition: all 0.3s ease !important;
+}
+
+.btn-secondary:hover {
+  background: #E8F4FF !important;
+  border-color: #4E96FF !important;
+  color: #4E96FF !important;
+  box-shadow: 0 2px 8px rgba(78, 150, 255, 0.2) !important;
+}
+
+/* Statistic Styles */
+.agricultural-statistic .ant-statistic-title {
+  color: #86909C !important;
+  font-size: 14px;
+}
+
+.agricultural-statistic .ant-statistic-content-value {
+  color: #1D2129 !important;
+  font-weight: 700;
+  font-size: 28px;
+}
+
+.agricultural-statistic .ant-statistic-content-prefix {
+  color: #2E7D32 !important;
+}
+
+/* List Styles */
+.agricultural-list {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E6EB !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04) !important;
+}
+
+.agricultural-list .ant-list-item {
+  border-bottom: 1px solid #E5E6EB !important;
+  color: #4E5969 !important;
+  padding: 16px 20px;
+}
+
+.agricultural-list .ant-list-item:last-child {
+  border-bottom: none !important;
+}
+
+.agricultural-list .ant-list-item:hover {
+  background: #F8F9FA !important;
+}
+
+/* Table Styles */
+.agricultural-table .ant-table {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E6EB !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04) !important;
+}
+
+.agricultural-table .ant-table-thead > tr > th {
+  background: #F8F9FA !important;
+  border-bottom: 1px solid #E5E6EB !important;
+  color: #1D2129 !important;
+  font-weight: 600;
+}
+
+.agricultural-table .ant-table-tbody > tr > td {
+  border-bottom: 1px solid #E5E6EB !important;
+  color: #4E5969 !important;
+}
+
+.agricultural-table .ant-table-tbody > tr:hover > td {
+  background: #F8F9FA !important;
+}
+
+/* Responsive Table */
+@media (max-width: 767px) {
+  .agricultural-table .ant-table {
+    font-size: 12px;
+  }
+
+  .agricultural-table .ant-table-thead > tr > th,
+  .agricultural-table .ant-table-tbody > tr > td {
+    padding: 8px 4px;
+    white-space: nowrap;
+  }
+}
+
+/* Tag Styles */
+.agricultural-tag {
+  border-radius: 6px !important;
+  font-weight: 500;
+  padding: 2px 10px;
+}
+
+/* Progress Bar */
+.agricultural-progress .ant-progress-bg {
+  background: linear-gradient(90deg, #2E7D32, #4CAF50) !important;
+}
+
+.agricultural-progress .ant-progress-inner {
+  background: #E5E6EB !important;
+}
+
+/* Modal Styles */
+.agricultural-modal .ant-modal {
+  background: #FFFFFF !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12) !important;
+}
+
+.agricultural-modal .ant-modal-header {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E5E6EB !important;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+.agricultural-modal .ant-modal-title {
+  color: #1D2129 !important;
+  font-weight: 600;
+}
+
+/* Responsive Modal */
+@media (max-width: 767px) {
+  .agricultural-modal .ant-modal {
+    width: calc(100% - 32px) !important;
+    max-width: 100%;
+    margin: 16px auto;
+  }
+}
+
+/* Dropdown Styles */
+.agricultural-dropdown {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E6EB !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Notification Styles */
+.agricultural-notification {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E6EB !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Form Styles */
+.agricultural-form .ant-input {
+  border: 1px solid #E5E6EB !important;
+  border-radius: 6px !important;
+  color: #4E5969 !important;
+  background: #FFFFFF !important;
+}
+
+.agricultural-form .ant-input:focus {
+  border-color: #2E7D32 !important;
+  box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.1) !important;
+}
+
+.agricultural-form .ant-select-selector {
+  border: 1px solid #E5E6EB !important;
+  border-radius: 6px !important;
+}
+
+/* Sidebar Sider Styles */
+.agricultural-sider {
+  background: #FFFFFF !important;
+  border-right: 1px solid #E5E6EB !important;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Header Styles */
+.agricultural-header {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E5E6EB !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Responsive Header */
+@media (max-width: 767px) {
+  .agricultural-header {
+    padding: 0 16px !important;
+  }
+}
+
+/* Text Styles */
+.text-primary {
+  color: #1D2129 !important;
+}
+
+.text-secondary {
+  color: #4E5969 !important;
+}
+
+.text-auxiliary {
+  color: #86909C !important;
+}
+
+/* Badge Styles */
+.agricultural-badge .ant-badge-status-dot {
+  width: 8px;
+  height: 8px;
+}
+
+/* Pagination Styles */
+.agricultural-pagination .ant-pagination-item {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E6EB !important;
+  border-radius: 6px !important;
+}
+
+.agricultural-pagination .ant-pagination-item:hover {
+  border-color: #2E7D32 !important;
+  color: #2E7D32 !important;
+}
+
+.agricultural-pagination .ant-pagination-item-active {
+  background: #2E7D32 !important;
+  border-color: #2E7D32 !important;
+  color: #FFFFFF !important;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid #E5E6EB;
+}
+
+.dashboard-header h1 {
+  color: #1D2129;
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Info Panel */
+.info-panel {
+  background: #FFFFFF;
+  border: 1px solid #E5E6EB;
+  border-radius: 12px;
+  padding: 20px;
+  height: 100%;
+}
+
+.info-panel-title {
+  color: #1D2129;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E5E6EB;
+}
+
+/* Map Container */
+.map-container {
+  background: #FFFFFF;
+  border: 1px solid #E5E6EB;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.map-container .leaflet-container {
+  background: #F8F9FA;
+}
+
+/* Suggestion Card */
+.suggestion-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E6EB;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+}
+
+.suggestion-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  transform: translateY(-1px);
+}
+
+.suggestion-card-title {
+  color: #1D2129;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.suggestion-card-content {
+  color: #4E5969;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Field Card */
+.field-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E6EB;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.field-card:hover {
+  border-color: #2E7D32;
+  box-shadow: 0 4px 16px rgba(46, 125, 50, 0.1);
+}
+
+.field-card.selected {
+  border-color: #2E7D32;
+  background: rgba(46, 125, 50, 0.04);
+}
+
+/* NDVI Value Display */
+.ndvi-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: #2E7D32;
+}
+
+.ndvi-label {
+  font-size: 14px;
+  color: #86909C;
+}
+
+/* Status Indicator */
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.status-indicator.success {
+  background: rgba(46, 125, 50, 0.1);
+  color: #2E7D32;
+}
+
+.status-indicator.warning {
+  background: rgba(255, 152, 0, 0.1);
+  color: #F57C00;
+}
+
+.status-indicator.danger {
+  background: rgba(244, 67, 54, 0.1);
+  color: #D32F2F;
+}
+
+/* Empty State */
+.agricultural-empty .ant-empty-description {
+  color: #86909C !important;
+}
+
+/* Loading */
+.agricultural-spin .ant-spin-dot-item {
+  background-color: #2E7D32 !important;
+}
+
+/* Tooltip */
+.agricultural-tooltip .ant-tooltip-inner {
+  background: #FFFFFF !important;
+  color: #4E5969 !important;
+  border: 1px solid #E5E6EB;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.agricultural-tooltip .ant-tooltip-arrow::before {
+  background: #FFFFFF !important;
+}
+
+/* Drawer for Mobile Menu */
+@media (max-width: 767px) {
+  .ant-drawer-content {
+    background: #FFFFFF;
+  }
+
+  .ant-drawer-header {
+    background: #FFFFFF;
+    border-bottom: 1px solid #E5E6EB;
+  }
+
+  .ant-drawer-title {
+    color: #1D2129;
+    font-weight: 600;
+  }
+
+  .ant-drawer-close {
+    color: #4E5969;
+  }
+}

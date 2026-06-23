@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.agriculturalsystem.mapper.NdviRecordMapper">
+
+    <select id="selectByFieldAndDateRange" resultType="com.example.agriculturalsystem.entity.NdviRecord">
+        SELECT id, field_id, record_date, ndvi_value, ndvi_min, ndvi_max, ndvi_std, cloud_cover, image_id, create_time
+        FROM ndvi_record
+        WHERE field_id = #{fieldId}
+          AND record_date BETWEEN #{startDate} AND #{endDate}
+        ORDER BY record_date
+    </select>
+
+</mapper>
